@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHŌNEN STORM 2026 | Official Anime Event Portal</title>
+    <meta name="description" content="Official registration portal for SHŌNEN STORM 2026 — The premier anime event presented by the Anime Club on August 3, 2026. Registration ends August 2 at 7:00 PM sharp!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Mochiy+Pop+One&family=Outfit:wght@400;600;800;900&family=Permanent+Marker&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="manga-theme">
+
+    <!-- ENTRY GATE LOADING SCREEN -->
+    <div id="loading-screen" class="loading-gate-overlay">
+        <div class="gate-bg-glow"></div>
+        <div class="gate-content">
+            <div class="shonen-kanji-badge gate-badge">少年嵐 2026</div>
+            <h1 class="gate-title">SHŌNEN STORM</h1>
+            <p class="gate-sub">OFFICIAL ANIME EVENT • AUGUST 3, 2026</p>
+            <div class="gate-divider"></div>
+            <p class="gate-hint">CLASH OF THE ULTIMATE SHŌNEN HEROES</p>
+            
+            <button id="enter-storm-btn" class="btn-enter-storm btn-hold-mode">
+                <div class="btn-charge-fill" id="btn-charge-fill"></div>
+                <span class="btn-text" id="btn-hold-text">PRESS & HOLD TO ENTER</span>
+                <span class="btn-icon">⚡</span>
+            </button>
+            <p class="hold-instruction-text" id="hold-instruction">⚡ PRESS & HOLD BUTTON FOR 1.2s TO UNLEASH THE STORM</p>
+        </div>
+    </div>
+
+
+    <!-- DRAGON BALL FIGHT GIF FULLSCREEN CUTSCENE OVERLAY -->
+    <div id="fight-cutscene-overlay" class="cutscene-overlay">
+        <div class="cutscene-flash" id="cutscene-flash"></div>
+        <img id="fight-gif-img" src="assets/Dragon Ball Fight GIF by BANDAI NAMCO.gif" alt="Dragon Ball Fight Cutscene" class="fight-gif-fullscreen">
+    </div>
+
+
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+    <!-- Navigation Header -->
+    <header class="manga-header">
+        <div class="header-inner">
+            <div class="logo-group" id="logo-top-btn">
+                <div class="shonen-kanji-badge">少年嵐</div>
+                <div class="logo-text">
+                    <span class="logo-title">SHŌNEN STORM 2026</span>
+                    <span class="logo-sub">OFFICIAL ANIME EVENT</span>
+                </div>
+            </div>
+
+            <nav class="manga-nav">
+                <a href="#hero" class="nav-link active">MAIN STAGE</a>
+                <a href="#countdown" class="nav-link">REGISTRATION TIMER</a>
+                <a href="#events" class="nav-link">7 EVENT ARENAS</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="sfx-toggle-btn" class="manga-icon-btn" title="Toggle Sound FX">
+                    <span class="sfx-icon">🔊</span>
+                    <span class="sfx-label">SFX</span>
+                </button>
+                <button id="open-register-nav-btn" class="btn-manga-sm">REGISTER NOW</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Announcement Marquee Ticker -->
+    <div class="manga-marquee">
+        <div class="marquee-track">
+            <span>🚨 SHŌNEN STORM IS AN OFFICIAL ANIME EVENT HOSTED ON AUGUST 3, 2026!</span>
+            <span class="star">★</span>
+            <span>⏰ REGISTRATION CLOSES AUG 2 AT 7:00 PM SHARP</span>
+            <span class="star">★</span>
+            <span>🏆 7 EPIC EVENT ARENAS: TREASURE HUNT, MEME BATTLE, QUIZ, DRAWING, CONNEXION</span>
+            <span class="star">★</span>
+            <span>🚨 SHŌNEN STORM IS AN OFFICIAL ANIME EVENT HOSTED ON AUGUST 3, 2026!</span>
+            <span class="star">★</span>
+            <span>⏰ REGISTRATION CLOSES AUG 2 AT 7:00 PM SHARP</span>
+            <span class="star">★</span>
+            <span>🏆 7 EPIC EVENT ARENAS: TREASURE HUNT, MEME BATTLE, QUIZ, DRAWING, CONNEXION</span>
+        </div>
+    </div>
+
+    <!-- MAIN EVENT WALLPAPER BACKGROUND WITH MANGA PANEL OVERLAY -->
+    <div class="anime-wallpaper-bg">
+        <div class="bg-image-layer" style="background-image: url('assets/anime_crossover_bg.jpg');"></div>
+        <div class="manga-screentone-overlay"></div>
+        <canvas id="speed-lines-canvas"></canvas>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-center-box">
+                
+                <div class="hero-event-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>PRESENTED BY THE ANIME CLUB • OFFICIAL EVENT</span>
+                    <span class="badge-icon">⚡</span>
+                </div>
+
+                <!-- Main Glitch Event Title -->
+                <h1 class="main-title" id="main-title">
+                    <span class="title-word title-shonen">SHŌNEN</span>
+                    <span class="title-word title-storm">STORM</span>
+                </h1>
+
+                <!-- Event Date & Deadline Banner -->
+                <div class="event-meta-banner">
+                    <div class="meta-item">
+                        <span class="meta-label">EVENT DATE</span>
+                        <span class="meta-val highlight-val">AUGUST 3, 2026</span>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <span class="meta-label">REGISTRATION CLOSES</span>
+                        <span class="meta-val alert-val">AUG 2 AT 7:00 PM</span>
+                    </div>
+                </div>
+
+                <p class="hero-subtitle">
+                    THE ULTIMATE SHŌNEN ANIME EVENT. COMPETE IN 7 ARENAS, CLAIM YOUR OFFICIAL VIP PASS & BATTLE FOR S-CLASS TROPHIES!
+                </p>
+
+                <!-- CTA Action Buttons -->
+                <div class="cta-action-group">
+                    <button id="cta-join-btn" class="btn-manga-cta">
+                        <span class="cta-text">REGISTER FOR EVENT</span>
+                        <span class="cta-arrow">➜</span>
+                    </button>
+
+                    <a href="#events" class="btn-manga-secondary">
+                        <span>EXPLORE 7 ARENAS</span>
+                        <span class="sec-icon">🏆</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINGLE REGISTRATION COUNTDOWN TIMER SECTION -->
+        <section id="countdown" class="countdown-section scroll-reveal-section">
+            <div class="section-container">
+                <div class="single-timer-card manga-box alert-card">
+                    <div class="timer-header">
+                        <span class="timer-tag">OFFICIAL EVENT REGISTRATION DEADLINE</span>
+                        <h2 class="single-timer-title">REGISTRATION ENDS IN</h2>
+                        <div class="timer-target-date">DEADLINE: AUGUST 2, 2026 @ 7:00 PM SHARP</div>
+                    </div>
+
+                    <!-- Single Clean Countdown Timer -->
+                    <div class="countdown-display" id="single-reg-countdown">
+                        <div class="time-block">
+                            <span class="time-num" id="reg-days">00</span>
+                            <span class="time-label">DAYS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-block">
+                            <span class="time-num" id="reg-hours">00</span>
+                            <span class="time-label">HOURS</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-block">
+                            <span class="time-num" id="reg-mins">00</span>
+                            <span class="time-label">MINUTES</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-block">
+                            <span class="time-num" id="reg-secs">00</span>
+                            <span class="time-label">SECONDS</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-cta-wrapper">
+                        <button class="btn-manga-cta full-width open-reg-trigger">
+                            <span>REGISTER BEFORE LOCKOUT</span>
+                            <span>🔥</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPGRADED HIGH-VOLTAGE EVENT ARENAS SECTION -->
+        <section id="events" class="events-section scroll-reveal-section">
+            <div class="section-container">
+                <div class="manga-section-header">
+                    <span class="section-badge">CHAPTER 01</span>
+                    <h2 class="section-title">SHŌNEN STORM ARENAS 🏆</h2>
+                    <p class="section-sub">7 Battle Stages awaiting your entry. Select your category, view live stats & claim S-Class trophies!</p>
+                    <div class="section-underline"></div>
+                </div>
+
+                <!-- Arena Category Filter Tabs -->
+                <div class="arena-filter-tabs">
+                    <button class="arena-tab-btn active" data-filter="all">ALL ARENAS (7)</button>
+                    <button class="arena-tab-btn" data-filter="combat">🧠 TRIVIA & PUZZLE</button>
+                    <button class="arena-tab-btn" data-filter="art">🎨 ART & CREATIVE</button>
+                    <button class="arena-tab-btn" data-filter="fun">🎭 MEMES & ACTING</button>
+                </div>
+
+                <!-- High-Impact Events Grid -->
+                <div class="events-grid">
+                    
+                    <!-- Arena 1: Treasure Hunt -->
+                    <div class="event-card manga-box reveal-card arena-combat" data-sfx="teleport">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 01 • EXPLORATION</span>
+                            <span class="arena-kanji-stamp">探検</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_treasure_hunt.png" alt="Treasure Hunt" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 10:30 AM</div>
+                        </div>
+                        <h3 class="event-title">TREASURE HUNT</h3>
+                        <p class="event-desc">Solve Grand Line manga ciphers, track hidden anime artifacts, and decode campus puzzles to claim the ultimate prize!</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">GRAND LINE CREST 🏆</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">1 - 4 HEROES</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 95%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Treasure Hunt">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 2: Manga Drawing -->
+                    <div class="event-card manga-box reveal-card arena-art" data-sfx="sparkle">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 02 • SKETCH JAM</span>
+                            <span class="arena-kanji-stamp">作画</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_manga_drawing.png" alt="Manga Drawing" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 11:30 AM</div>
+                        </div>
+                        <h3 class="event-title">MANGA DRAWING</h3>
+                        <p class="event-desc">Live character sketching & inking showdown! Draw original manga panels, speed character concepts, and dramatic action art.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">INKING ART KIT 🖋️</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">SOLO ARTIST</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 88%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Manga Drawing">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 3: Anime Quiz -->
+                    <div class="event-card manga-box reveal-card arena-combat" data-sfx="powerup">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 03 • TRIVIA</span>
+                            <span class="arena-kanji-stamp">知識</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_anime_quiz.png" alt="Anime Quiz" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 01:00 PM</div>
+                        </div>
+                        <h3 class="event-title">ANIME QUIZ</h3>
+                        <p class="event-desc">Ultimate otaku trivia showdown! Speed-round questions on anime power systems, voice actors, lore, and plot twists.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">LORE MASTER TROPHY 📜</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">SOLO / PAIR</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 92%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Anime Quiz">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 4: Connexion -->
+                    <div class="event-card manga-box reveal-card arena-combat" data-sfx="slash">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 04 • PUZZLE</span>
+                            <span class="arena-kanji-stamp">連結</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_connexion.png" alt="Connexion" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 02:00 PM</div>
+                        </div>
+                        <h3 class="event-title">CONNEXION</h3>
+                        <p class="event-desc">Anime connection puzzle game! Match symbols, character weapons, mentors, and anime scenes to find the hidden link.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">TACTICIAN BADGE 🧩</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">PAIR DUO</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 85%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Connexion">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 5: Fictional Stories -->
+                    <div class="event-card manga-box reveal-card arena-art" data-sfx="sparkle">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 05 • FAN-FIC</span>
+                            <span class="arena-kanji-stamp">物語</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_stories.svg" alt="Fictional Stories" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 03:00 PM</div>
+                        </div>
+                        <h3 class="event-title">FICTIONAL STORIES</h3>
+                        <p class="event-desc">Craft original anime fan-fics & manga storyboards! Pitch your alternate universe character arcs to the event judges.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">FEATURED PUBLISHING 📚</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">SOLO WRITER</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 80%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Fictional Stories">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 6: Dumb Charades -->
+                    <div class="event-card manga-box reveal-card arena-fun" data-sfx="whoosh">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 06 • ACTING</span>
+                            <span class="arena-kanji-stamp">演技</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_charades.svg" alt="Dumb Charades" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 04:00 PM</div>
+                        </div>
+                        <h3 class="event-title">DUMB CHARADES</h3>
+                        <p class="event-desc">Silent acting battle! Act out iconic anime transformations, signature moves, and scenes without saying a single word.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">ACTING CROWN 👑</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">TRIO (3 MEMBERS)</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 90%;"></div></div></div>
+                        </div>
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Dumb Charades">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arena 7: Meme Battle -->
+                    <div class="event-card manga-box reveal-card arena-fun" data-sfx="explosion">
+                        <div class="arena-card-header">
+                            <span class="event-tag">ARENA 07 • MEME WARS</span>
+                            <span class="arena-kanji-stamp">爆笑</span>
+                        </div>
+                        <div class="arena-icon-wrapper">
+                            <div class="event-icon"><img src="assets/icon_meme.svg" alt="Meme Battle" class="arena-icon-img"></div>
+                            <div class="arena-time-pill">AUG 3 • 05:00 PM</div>
+                        </div>
+                        <h3 class="event-title">MEME BATTLE</h3>
+                        <p class="event-desc">Create, submit & battle top-tier anime memes! Live crowd vote for the ultimate Dank Anime Meme Champion.</p>
+                        
+                        <div class="arena-stats-box">
+                            <div class="astat"><span class="astat-lbl">PRIZE:</span> <span class="astat-val">MEME GOD TROPHY 🏆</span></div>
+                            <div class="astat"><span class="astat-lbl">SQUAD:</span> <span class="astat-val">SOLO MEMER</span></div>
+                            <div class="astat"><span class="astat-lbl">INTENSITY:</span> <div class="power-meter-mini"><div class="pm-fill" style="width: 100%;"></div></div></div>
+                        </div>
+
+
+                        <div class="event-footer">
+                            <button class="event-register-btn" data-event="Meme Battle">
+                                <span>ENTER ARENA</span>
+                                <span>➜</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EVENT REGISTRATION MODAL WITH DIGITAL VIP PASS GENERATOR -->
+    <div id="register-modal" class="modal-overlay">
+        <div class="modal-card manga-box">
+            <button id="close-modal-btn" class="modal-close-btn">&times;</button>
+            
+            <div class="modal-header">
+                <div class="modal-kanji">SHŌNEN STORM 2026</div>
+                <h2 class="modal-title">EVENT REGISTRATION</h2>
+                <p class="modal-subtitle">🚨 Registration Closes: August 2, 2026 at 7:00 PM Sharp!</p>
+            </div>
+
+            <div class="modal-body-split">
+                <!-- Registration Form -->
+                <form id="registration-form" class="manga-form">
+                    <div class="form-group">
+                        <label for="hero-name">PARTICIPANT NAME / MANGA ALIAS</label>
+                        <input type="text" id="hero-name" required placeholder="e.g. Ren Kurosawa" value="Ren Kurosawa" class="manga-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-select">SELECT PRIMARY EVENT ARENA</label>
+                        <select id="event-select" class="manga-select">
+                            <option value="Treasure Hunt 🗺️">Treasure Hunt 🗺️ (Arena 01)</option>
+                            <option value="Manga Drawing 🎨">Manga Drawing 🎨 (Arena 02)</option>
+                            <option value="Anime Quiz 🧠">Anime Quiz 🧠 (Arena 03)</option>
+                            <option value="Connexion 🔗">Connexion 🔗 (Arena 04)</option>
+                            <option value="Fictional Stories 📖">Fictional Stories 📖 (Arena 05)</option>
+                            <option value="Dumb Charades 🎭">Dumb Charades 🎭 (Arena 06)</option>
+                            <option value="Meme Battle 🤣" selected>Meme Battle 🤣 (Arena 07)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hero-role">FAVORITE ANIME PROTAGONIST</label>
+                        <input type="text" id="hero-role" placeholder="Luffy / Goku / Ichigo / Deku" value="Luffy (One Piece)" class="manga-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-email">CONTACT EMAIL</label>
+                        <input type="email" id="member-email" required placeholder="hero@shonenstorm.org" value="ren@shonenstorm.org" class="manga-input">
+                    </div>
+
+                    <button type="submit" id="generate-pass-btn" class="btn-manga-cta full-width">
+                        <span>CONFIRM & CLAIM EVENT PASS</span>
+                        <span>🔥</span>
+                    </button>
+                </form>
+
+                <!-- Official Event Pass Preview -->
+                <div class="pass-preview-container">
+                    <div class="pass-label-top">OFFICIAL VIP EVENT PASS</div>
+                    
+                    <div class="shonen-id-card" id="shonen-id-card">
+                        <div class="card-halftone-bg"></div>
+                        <div class="card-pink-accent"></div>
+                        
+                        <div class="card-header">
+                            <div class="card-org">SHŌNEN STORM 2026 • AUG 3</div>
+                            <div class="card-stamp">VERIFIED</div>
+                        </div>
+
+                        <div class="card-main">
+                            <div class="card-avatar-box">
+                                <div class="avatar-chibi">🥷</div>
+                            </div>
+
+                            <div class="card-details">
+                                <div class="card-rank">VIP EVENT PASS</div>
+                                <div class="card-name" id="card-display-name">REN KUROSAWA</div>
+                                <div class="card-role" id="card-display-event">Meme Battle 🤣</div>
+                                <div class="card-power">FAV HERO: <span id="card-display-hero">Luffy (One Piece)</span></div>
+                                <div class="card-id">PASS NO: STORM-2026-9942</div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="barcode-strip">
+                                <div class="barcode-lines">||| | |||| || | ||| |||| | |||</div>
+                                <div class="barcode-text">*SHONEN-STORM-AUG3-2026*</div>
+                            </div>
+                            <div class="card-seal">少年嵐</div>
+                        </div>
+                    </div>
+
+                    <button id="download-pass-btn" class="btn-manga-sm download-btn">
+                        <span>📥 DOWNLOAD EVENT PASS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div id="toast-notify" class="manga-toast">
+        <div class="toast-icon">⚡</div>
+        <div class="toast-content">
+            <div class="toast-title" id="toast-title">EVENT PASS CONFIRMED!</div>
+            <div class="toast-msg" id="toast-msg">See you at SHŌNEN STORM 2026 on August 3rd!</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="manga-footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <span class="kanji-seal">少年嵐</span>
+                <span>SHŌNEN STORM 2026 ANIME EVENT • PRESENTED BY THE ANIME CLUB</span>
+            </div>
+            <div class="footer-links">
+                <span>AUG 3, 2026</span>
+                <span>•</span>
+                <a href="#hero">TOP OF PAGE ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
