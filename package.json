@@ -1,0 +1,13 @@
+{
+  "name": "animeclub-simats",
+  "version": "1.0.0",
+  "description": "SHŌNEN STORM 2026 | Official Anime Event Portal",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve . -l 3000",
+    "start": "npx -y serve . -l 3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
